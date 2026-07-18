@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerConnect - Find Your Dream Job</title>
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    body { background: #f0f2f5; }
+    
+    /* Glassmorphism Premium */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Navbar Fix */
+    .navbar {
+      background: rgba(33, 37, 41, 0.9) !important;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 100px 0 80px;
+      border-radius: 0 0 50px 50px;
+      margin-bottom: 40px;
+      color: white;
+    }
+    
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      font-weight: 600;
+      padding: 10px 25px;
+      border-radius: 30px;
+    }
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    /* Footer */
+    .footer {
+      background: #1a1a2e;
+      color: #aaa;
+      padding: 30px 0;
+      margin-top: 60px;
+      border-radius: 30px 30px 0 0;
+    }
+    
+    /* Badge Status */
+    .badge-pending { background: #ffc107; color: #000; }
+    .badge-reviewed { background: #17a2b8; color: #fff; }
+    .badge-selected { background: #28a745; color: #fff; }
+    .badge-rejected { background: #dc3545; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-3" href="{% url 'home' %}">
+        <i class="bi bi-briefcase-fill text-primary"></i> CareerConnect
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'job_list' %}"><i class="bi bi-search"></i> Jobs</a></li>
+          {% if user.is_authenticated %}
+            {% if user.seeker %}
+              <li class="nav-item"><a class="nav-link btn btn-outline-light btn-sm ms-2" href="{% url 'seeker_dashboard' %}"><i class="bi bi-person-badge"></i> Dashboard</a></li>
+            {% elif user.company %}
+              <li class="nav-item"><a class="nav-link btn btn-outline-light btn-sm ms-2" href="{% url 'company_dashboard' %}"><i class="bi bi-building"></i> Dashboard</a></li>
+            {% elif user.is_staff %}
+              <li class="nav-item"><a class="nav-link btn btn-warning btn-sm ms-2" href="{% url 'admin_dashboard' %}"><i class="bi bi-shield-lock"></i> Admin</a></li>
+            {% endif %}
+            <li class="nav-item"><a class="nav-link text-danger" href="{% url 'logout' %}"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle btn btn-primary text-white px-3" href="#" role="button" data-bs-toggle="dropdown">Register</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{% url 'register_seeker' %}"><i class="bi bi-person"></i> As Job Seeker</a></li>
+                <li><a class="dropdown-item" href="{% url 'register_company' %}"><i class="bi bi-building"></i> As Company</a></li>
+              </ul>
+            </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main style="margin-top: 76px;"> <!-- Fixed navbar ko lagi space -->
+    {% if messages %}
+      <div class="container mt-3">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show glass-card" role="alert">
+            <i class="bi bi-info-circle"></i> {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

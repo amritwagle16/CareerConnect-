@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2>{{ company.company_name }} Dashboard</h2>
+    <a href="{% url 'post_job' %}" class="btn btn-primary">+ Post New Job</a>
+  </div>
+  
+  <div class="row mt-4">
+    <div class="col-md-12">
+      <h4>Your Jobs</h4>
+      <table class="table table-striped table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>Title</th>
+            <th>Location</th>
+            <th>Salary</th>
+            <th>Deadline</th>
+            <th>Applications</th>
+            <th>Actions</th>  <!-- 👈 Yo ho "Actions Column" -->
+          </tr>
+        </thead>
+        <tbody>
+          {% for job in jobs %}
+          <tr>
+            <td>{{ job.title }}</td>
+            <td>{{ job.location }}</td>
+            <td>{{ job.salary }}</td>
+            <td>{{ job.deadline }}</td>
+            <td><span class="badge bg-primary">{{ job.application_set.count }}</span></td>
+            <td>
+              <!-- Edit Button (Pahile ko) -->
+              <a href="{% url 'edit_job' job.id %}" class="btn btn-sm btn-warning">Edit</a>
+              
+              <!-- Delete Button (Pahile ko) -->
+              <a href="{% url 'delete_job' job.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this job?')">Delete</a>
+              
+              <!-- ✅ NAYA BUTTON: View Applicants (Yo ho maile halnu bhaneko) -->
+              <a href="{% url 'job_applicants' job.id %}" class="btn btn-sm btn-info text-white">
+                <i class="bi bi-people"></i> View Applicants
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="text-center py-3">No jobs posted yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

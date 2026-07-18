@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card glass-card p-4">
+        <h3 class="text-center">Register as {{ role|title }}</h3>
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          
+          <!-- Username Field -->
+          <div class="mb-3">
+            <label for="{{ u_form.username.id_for_label }}" class="form-label">Username</label>
+            {{ u_form.username }}
+            {% if u_form.username.errors %}
+              <div class="text-danger small">{{ u_form.username.errors }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Email Field -->
+          <div class="mb-3">
+            <label for="{{ u_form.email.id_for_label }}" class="form-label">Email</label>
+            {{ u_form.email }}
+            {% if u_form.email.errors %}
+              <div class="text-danger small">{{ u_form.email.errors }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Password1 Field (Manual render) -->
+          <div class="mb-3">
+            <label for="{{ u_form.password1.id_for_label }}" class="form-label">Password</label>
+            <input type="password" name="password1" class="form-control" id="{{ u_form.password1.id_for_label }}" required>
+            <div class="form-text">Password must be at least 8 characters.</div>
+            {% if u_form.password1.errors %}
+              <div class="text-danger small">{{ u_form.password1.errors }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Password2 Field (Confirmation) -->
+          <div class="mb-3">
+            <label for="{{ u_form.password2.id_for_label }}" class="form-label">Confirm Password</label>
+            <input type="password" name="password2" class="form-control" id="{{ u_form.password2.id_for_label }}" required>
+            {% if u_form.password2.errors %}
+              <div class="text-danger small">{{ u_form.password2.errors }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Seeker Specific Fields -->
+          {% if role == 'seeker' %}
+            <div class="mb-3">
+              <label for="{{ p_form.phone.id_for_label }}" class="form-label">Phone</label>
+              {{ p_form.phone }}
+            </div>
+            <div class="mb-3">
+              <label for="{{ p_form.skills.id_for_label }}" class="form-label">Skills</label>
+              {{ p_form.skills }}
+            </div>
+            <div class="mb-3">
+              <label for="{{ p_form.resume.id_for_label }}" class="form-label">Resume (PDF)</label>
+              {{ p_form.resume }}
+            </div>
+          {% endif %}
+
+          <!-- Company Specific Fields -->
+          {% if role == 'company' %}
+            <div class="mb-3">
+              <label for="{{ c_form.company_name.id_for_label }}" class="form-label">Company Name</label>
+              {{ c_form.company_name }}
+            </div>
+            <div class="mb-3">
+              <label for="{{ c_form.description.id_for_label }}" class="form-label">Description</label>
+              {{ c_form.description }}
+            </div>
+            <div class="mb-3">
+              <label for="{{ c_form.location.id_for_label }}" class="form-label">Location</label>
+              {{ c_form.location }}
+            </div>
+            <div class="mb-3">
+              <label for="{{ c_form.website.id_for_label }}" class="form-label">Website</label>
+              {{ c_form.website }}
+            </div>
+          {% endif %}
+
+          <button type="submit" class="btn btn-primary w-100">Register</button>
+        </form>
+        <p class="mt-3">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

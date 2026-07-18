@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+  <h2>My Dashboard</h2>
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card glass-card p-3">
+        <h5>My Profile</h5>
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Skills:</strong> {{ seeker.skills }}</p>
+        <p><strong>Resume:</strong> 
+          {% if seeker.resume %}
+            <a href="{{ seeker.resume.url }}" target="_blank" class="btn btn-sm btn-success">Download Resume</a>
+          {% else %}
+            <span class="text-danger">Not uploaded</span>
+          {% endif %}
+        </p>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <h4>My Applications</h4>
+      <table class="table table-striped">
+        <thead>
+          <tr><th>Job</th><th>Company</th><th>Status</th><th>Applied</th></tr>
+        </thead>
+        <tbody>
+          {% for app in applications %}
+          <tr>
+            <td>{{ app.job.title }}</td>
+            <td>{{ app.job.company.company_name }}</td>
+            <td><span class="badge bg-{% if app.status == 'pending' %}warning{% elif app.status == 'selected' %}success{% elif app.status == 'rejected' %}danger{% else %}info{% endif %}">{{ app.get_status_display }}</span></td>
+            <td>{{ app.applied_at|date:"d M Y" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4">No applications yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

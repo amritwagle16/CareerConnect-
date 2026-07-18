@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Applicants for: <span class="text-primary">{{ job.title }}</span></h2>
+    <a href="{% url 'company_dashboard' %}" class="btn btn-secondary">← Back to Dashboard</a>
+  </div>
+
+  <div class="card glass-card p-4">
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Seeker</th>
+            <th>Resume</th>
+            <th>Status</th>
+            <th>Applied On</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for app in applications %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><strong>{{ app.seeker.user.username }}</strong></td>
+            <td>
+              {% if app.seeker.resume %}
+                <a href="{{ app.seeker.resume.url }}" target="_blank" class="btn btn-sm btn-success">
+                  <i class="bi bi-download"></i> View Resume
+                </a>
+              {% else %}
+                <span class="text-danger">Not uploaded</span>
+              {% endif %}
+            </td>
+            <td>
+              <span class="badge badge-{{ app.status }}">
+                {{ app.get_status_display }}
+              </span>
+            </td>
+            <td>{{ app.applied_at|date:"d M Y, h:i A" }}</td>
+            <td>
+              <form method="post" action="{% url 'update_status' app.id %}" class="d-flex gap-2">
+                {% csrf_token %}
+                <select name="status" class="form-select form-select-sm" style="width: auto;">
+                  <option value="pending" {% if app.status == 'pending' %}selected{% endif %}>Pending</option>
+                  <option value="reviewed" {% if app.status == 'reviewed' %}selected{% endif %}>Reviewed</option>
+                  <option value="selected" {% if app.status == 'selected' %}selected{% endif %}>Selected</option>
+                  <option value="rejected" {% if app.status == 'rejected' %}selected{% endif %}>Rejected</option>
+                </select>
+                <button type="submit" class="btn btn-primary btn-sm">Update</button>
+              </form>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" class="text-center py-3">No applicants for this job yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

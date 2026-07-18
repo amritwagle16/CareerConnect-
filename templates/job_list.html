@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+  <h2>All Jobs</h2>
+  <form method="get" class="row g-3 mb-4">
+    <div class="col-md-5">
+      <input type="text" name="q" class="form-control" placeholder="Search by title or company" value="{{ request.GET.q }}">
+    </div>
+    <div class="col-md-5">
+      <input type="text" name="location" class="form-control" placeholder="Location" value="{{ request.GET.location }}">
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100">Search</button>
+    </div>
+  </form>
+  <div class="row">
+    {% for job in jobs %}
+    <div class="col-md-4 mb-3">
+      <div class="card glass-card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ job.title }}</h5>
+          <h6 class="card-subtitle text-muted">{{ job.company.company_name }}</h6>
+          <p><i class="bi bi-geo-alt"></i> {{ job.location }} | {{ job.salary }}</p>
+          <a href="{% url 'job_detail' job.id %}" class="btn btn-outline-primary">View</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p>No jobs found.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
